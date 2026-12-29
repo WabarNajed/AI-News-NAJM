@@ -43,3 +43,14 @@ test("editorial categories preserve source title, exclude unsourced and urgent-l
   assert.ok(brief.items.every(i=>i.watch && i.watch.includes("متابعة") || i.watch.includes("مراجعة")));
   assert.ok(!brief.items.some(i=>["sports","undated","bad","old"].includes(i.articleId)));
 });
+
+test("local material is prioritized, regulatory disclosures and forecasts are labelled accurately", () => {
+  const now=Date.parse("2026-12-29T12:00:00Z");
+  const articles=[make("international","البنك المركزي الكوري يتوقع ارتفاع التضخم"),
+    make("local","هيئة السوق السعودية تعتمد الأحكام التنظيمية المرتبطة برفع مستوى الإفصاح"),
+    make("local-rate","البنك المركزي السعودي يعلن تعديل أسعار الفائدة")];
+  const brief=buildBrief(articles,now);
+  assert.notEqual(brief.items[0].articleId,"international");
+  assert.equal(brief.items.find(i=>i.articleId==="local")?.topic,"التنظيم والرقابة");
+  assert.equal(brief.items.find(i=>i.articleId==="international")?.kind,"forecast");
+});
