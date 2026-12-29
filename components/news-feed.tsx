@@ -111,9 +111,9 @@ export function NewsFeed({
             onChange={(e) => setDays(e.target.value)}
           >
             <option value="all">كل الفترات</option>
-            <option value="1">آخر ٢٤ ساعة</option>
-            <option value="7">آخر ٧ أيام</option>
-            <option value="30">آخر ٣٠ يومًا</option>
+            <option value="1">آخر 24 ساعة</option>
+            <option value="7">آخر 7 أيام</option>
+            <option value="30">آخر 30 يومًا</option>
           </select>
         </label>
       </div>

@@ -7,7 +7,7 @@ import {
   availablePeriods,
   selectResults,
 } from "@/lib/financial";
-import { dateLabel, numberLabel } from "@/lib/format";
+import { dateLabel, numberLabel, indicatorNumber } from "@/lib/format";
 import type { FinancialResult, CompanyCoverage as Coverage } from "@/lib/types";
 import { CompanyCoverage } from "./company-coverage";
 export function FinancialPanel({
@@ -116,18 +116,18 @@ export function FinancialPanel({
                 <tr key={`${r.company}-${r.period}`}>
                   <th>{r.company}</th>
                   <td>
-                    <bdi>
-                      {r.current === null ? "—" : numberLabel(r.current)}
+                    <bdi dir="ltr">
+                      {r.current === null ? "—" : indicatorNumber(r.current)}
                     </bdi>
                   </td>
                   <td>
-                    <bdi>
-                      {r.previous === null ? "—" : numberLabel(r.previous)}
+                    <bdi dir="ltr">
+                      {r.previous === null ? "—" : indicatorNumber(r.previous)}
                     </bdi>
                   </td>
                   <td>
-                    <bdi>
-                      {c.percent === null ? "—" : `${numberLabel(c.percent)}٪`}
+                    <bdi dir="ltr">
+                      {c.percent === null ? "—" : `${indicatorNumber(c.percent)}%`}
                     </bdi>
                     <small>{c.label}</small>
                   </td>
@@ -171,7 +171,7 @@ export function FinancialPanel({
       <div className="methodology">
         <Info size={18} />
         <p>
-          المنهجية: التغير = (الحالي − المقارن) ÷ القيمة المطلقة للمقارن × ١٠٠.
+          المنهجية: التغير = (الحالي − المقارن) ÷ القيمة المطلقة للمقارن × 100.
           لا تُحسب نسبة عند أساس صفري أو فترات أو تعريفات غير متطابقة. الربع
           الثاني مستقل عن النصف الأول التراكمي؛ القيم المفقودة ليست صفرًا.
         </p>

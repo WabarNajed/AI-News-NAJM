@@ -75,7 +75,7 @@ export function SourceSidebar({
                       ? "تعذّر الاتصال"
                       : "رابط مرجعي فقط"}
                   {s.lastSuccess &&
-                    ` · ${new Intl.DateTimeFormat("ar-SA", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }).format(new Date(s.lastSuccess))}`}
+                    ` · ${new Intl.DateTimeFormat("ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }).format(new Date(s.lastSuccess))}`}
                 </small>
               </span>
               <ArrowUpLeft size={14} />
@@ -153,7 +153,7 @@ export function SourceDirectory({ sources }: { sources: SourceHealth[] }) {
                   {s.error && <p className="source-error">{s.error}</p>}
                   {s.connector && (
                     <small>
-                      الأخبار المحفوظة: {new Intl.NumberFormat("ar-SA").format(s.count)}
+                      الأخبار المحفوظة: {numberLabel(s.count)}
                       <br />
                       آخر نجاح:{" "}
                       {s.lastSuccess

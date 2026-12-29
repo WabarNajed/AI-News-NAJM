@@ -51,6 +51,6 @@ export function buildBrief(articles: Article[], now = Date.now()): Brief {
     status: selected.length ? "ready" : "insufficient",
     generatedAt: selected.length ? new Date(now).toISOString() : null,
     items: selected.map((a) => ({ articleId: a.id, fact: a.title, evidence: a.title, url: a.url, source: a.source, publishedAt: a.publishedAt, topic: classifyBrief(a.title)!.label, watch: classifyBrief(a.title)!.watch, kind: a.kind === "report" && /(?:^| )(?:يتوقع|تتوقع|توقعات|متوقع)(?: |$)/.test(normalize(a.title)) ? "forecast" : a.kind })),
-    ...(selected.length === 0 ? { message: "لا توجد مستجدات عربية حديثة مسندة في موضوعات السوق المختارة خلال آخر ٣٠ يومًا." } : selected.length < 3 ? { message: "المستجدات الموثقة أقل من ثلاثة؛ لا نضيف أخبارًا غير مرتبطة لإكمال العدد." } : {}),
+    ...(selected.length === 0 ? { message: "لا توجد مستجدات عربية حديثة مسندة في موضوعات السوق المختارة خلال آخر 30 يومًا." } : selected.length < 3 ? { message: "المستجدات الموثقة أقل من ثلاثة؛ لا نضيف أخبارًا غير مرتبطة لإكمال العدد." } : {}),
   };
 }

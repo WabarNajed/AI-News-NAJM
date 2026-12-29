@@ -48,7 +48,7 @@ export function Briefing({
       </div>
       {items.length ? (
         <>
-        <div className="brief-overview">{numberLabel(items.length)} مستجدات مختارة · {numberLabel(new Set(items.map(item => item.topic)).size)} مجالات متابعة · حتى ٣٠ يومًا</div>
+        <div className="brief-overview">{numberLabel(items.length)} مستجدات مختارة · {numberLabel(new Set(items.map(item => item.topic)).size)} مجالات متابعة · حتى 30 يومًا</div>
         <div className="brief-grid">
           {(expanded ? items : items.slice(0, 3)).map((item) => (
             <article className="brief-item" key={item.articleId}>
@@ -87,7 +87,7 @@ export function Briefing({
             </h3>
             <p>
               {data?.message ??
-                "نرتب أهم المستجدات العربية خلال آخر ٣٠ يومًا، مع مجال متابعة واضح دون اختلاق وقائع."}
+                "نرتب أهم المستجدات العربية خلال آخر 30 يومًا، مع مجال متابعة واضح دون اختلاق وقائع."}
             </p>
           </div>
         </div>

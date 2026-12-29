@@ -1,16 +1,16 @@
 import type { FinancialResult } from "./types";
 export const periods = [
-  { id: "2026-Q1", label: "الربع الأول ٢٠٢٦", previous: "الربع الأول ٢٠٢٥" },
-  { id: "2026-Q2", label: "الربع الثاني ٢٠٢٦", previous: "الربع الثاني ٢٠٢٥" },
+  { id: "2026-Q1", label: "الربع الأول 2026", previous: "الربع الأول 2025" },
+  { id: "2026-Q2", label: "الربع الثاني 2026", previous: "الربع الثاني 2025" },
   {
     id: "2026-H1",
-    label: "النصف الأول ٢٠٢٦ (تراكمي)",
-    previous: "النصف الأول ٢٠٢٥ (تراكمي)",
+    label: "النصف الأول 2026 (تراكمي)",
+    previous: "النصف الأول 2025 (تراكمي)",
   },
   {
     id: "2025-FY",
-    label: "السنة المالية ٢٠٢٥",
-    previous: "السنة المالية ٢٠٢٤",
+    label: "السنة المالية 2025",
+    previous: "السنة المالية 2024",
   },
 ];
 export function availablePeriods(results: FinancialResult[]) {

@@ -1,0 +1,20 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { dateLabel, numberLabel, indicatorNumber } from "../lib/format";
+import { change, availablePeriods } from "../lib/financial";
+import { readFileSync } from "node:fs";
+test("Western digits, decimal point, thousands, negative and two-decimal amounts", () => {
+  assert.equal(numberLabel(1234567.89), "1,234,567.89");
+  assert.equal(indicatorNumber(-9.72), "-9.72");
+  assert.equal(indicatorNumber(0.55), "0.55");
+  assert.equal(indicatorNumber(12), "12.00");
+  assert.equal(indicatorNumber(change(12.57,0.55).percent!), "2,185.45");
+  assert.doesNotMatch(dateLabel("2026-11-10"), /[٠-٩۰-۹]/);
+  assert.match(dateLabel("2026-11-10"), /2026/);
+  assert.doesNotMatch(availablePeriods([]).map(x=>x.label).join(" "), /[٠-٩۰-۹]/);
+  const table=readFileSync("components/financial-panel.tsx","utf8");
+  assert.match(table,/indicatorNumber\(r\.current\)/);
+  assert.match(table,/indicatorNumber\(r\.previous\)/);
+  assert.match(table,/indicatorNumber\(c\.percent\)\}%/);
+  assert.match(table,/<bdi dir="ltr">/);
+});
