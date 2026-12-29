@@ -11,7 +11,7 @@ async function request(url: string, fetcher: typeof fetch, signal: AbortSignal, 
     const response = await fetcher(url, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
       redirect: "error", cache: "no-store",
-      headers: { "User-Agent": "NajmMarketReader/1.0", Accept: "application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,text/plain" },
+      headers: { "User-Agent": "MarketIntelligenceReader/1.0", Accept: "application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,text/plain" },
     });
     if (!response.ok) throw new UpstreamError(response.status);
     if (Number(response.headers.get("content-length") ?? 0) > 3_000_000) throw new Error("حجم استجابة المصدر غير مدعوم.");
@@ -46,6 +46,6 @@ export async function fetchSource(source: Source, fetcher: typeof fetch = fetch)
   }
   if (/<!doctype|<html/i.test(rules)) throw new Error("تعذّر التحقق من سياسة الوصول؛ أعاد المصدر صفحة HTML بدل robots.txt.");
   const policy = robotsParser(robotsUrl, rules);
-  if (policy.isAllowed(endpoint, "NajmMarketReader") === false) throw new Error("سياسة المصدر لا تسمح بالجلب الآلي.");
+  if ((policy.isAllowed(endpoint, "MarketIntelligenceReader") === false || policy.isAllowed(endpoint, "NajmMarketReader") === false)) throw new Error("سياسة المصدر لا تسمح بالجلب الآلي.");
   return parseSource(await request(endpoint, fetcher, signal), source);
 }

@@ -80,7 +80,7 @@ export function parseInsurerOverview(html: string, company: Insurer) {
 }
 export async function fetchInsurer(company: Insurer, policy: Awaited<ReturnType<typeof checkPublicPolicy>>): Promise<CompanyData> {
   const get = async (url: string) => {
-    if (policy.isAllowed(url, "NajmMarketReader") === false) throw new Error("سياسة المصدر تمنع الجلب الآلي");
+    if ((policy.isAllowed(url, "MarketIntelligenceReader") === false || policy.isAllowed(url, "NajmMarketReader") === false)) throw new Error("سياسة المصدر تمنع الجلب الآلي");
     // Argaam embeds full chart histories: verified public reports decompress to about 10 MB.
     return request(url, 16_000_000, 15000);
   };
@@ -100,7 +100,7 @@ export async function fetchInsurer(company: Insurer, policy: Awaited<ReturnType<
 }
 export async function verifyListedDirectory() {
   const policy = await checkPublicPolicy(insurerDirectory.listedDirectory);
-  if (policy.isAllowed(insurerDirectory.listedDirectory, "NajmMarketReader") === false) throw new Error("سياسة الدليل تمنع الجلب");
+  if ((policy.isAllowed(insurerDirectory.listedDirectory, "MarketIntelligenceReader") === false || policy.isAllowed(insurerDirectory.listedDirectory, "NajmMarketReader") === false)) throw new Error("سياسة الدليل تمنع الجلب");
   const $ = load(await request(insurerDirectory.listedDirectory));
   const symbols = [...new Set($("a[href*='/company/companyoverview/marketid/3/']").toArray().flatMap((a) => clean($(a).text()).match(/^(8\d{3})\s*-/)?.[1] ?? []))].filter((id) => id !== "8313");
   if (!symbols.length) throw new Error("تعذّر قراءة دليل الشركات المدرجة");

@@ -1,6 +1,6 @@
 import { sources, REFRESH_MINUTES } from "./sources";
 import { readCache, claim, writeCache, failCache, markAttempt, financialResults } from "./db";
-import { dedupe, mergeArticles } from "./news-utils";
+import { dedupe, mergeArticles, normalizePublicArticle } from "./news-utils";
 import { fetchSource } from "./news-fetch";
 import type { Article, DashboardData, Source } from "./types";
 
@@ -39,7 +39,7 @@ export async function getDashboard(): Promise<DashboardData> {
   })));
   for (const { source, row } of rows) {
     const items = Array.isArray(row?.payload) ? row.payload as Article[] : [];
-    articles.push(...items);
+    articles.push(...items.map(normalizePublicArticle));
     health.push({
       ...source,
       status: !source.connector ? "directory" : row?.updatedAt && !row.error ? "connected" : "unavailable",

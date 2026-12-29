@@ -36,9 +36,9 @@ export function NewsFeed({
         .filter((article): article is Article => !!article && matchesNews(article, query, category, days))
         .sort((a, b) =>
           order === "relevant"
-            ? Number(b.category === "najm") * 10 +
+            ? Number(b.category === "reg") * 5 +
                 Number(b.category === "sector") * 5 -
-                Number(a.category === "najm") * 10 -
+                Number(a.category === "reg") * 5 -
                 Number(a.category === "sector") * 5 ||
               (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")
             : (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),

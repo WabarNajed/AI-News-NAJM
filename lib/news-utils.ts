@@ -67,7 +67,7 @@ export function parsePublicationDate(value: string): string | null {
     return null;
   return iso;
 }
-const economicTopic = /نجم|تأمين|تأميني|اقتصاد|استثمار|سيولة|خزينة|فائدة|تضخم|بنك|بنوك|مصرف|نقد|أسهم|سوق|أسواق|تداول|نفط|طاقة|تمويل|دين|ديون|سندات|صكوك|تجارة|نمو|مالي|عقار|insurance|econom|invest|liquidity|treasury|interest rate|inflation|bank|monetary|stock|market|oil|energy|financ|mortgage|bond|trade/i;
+const economicTopic = /تأمين|تأميني|اقتصاد|استثمار|سيولة|خزينة|فائدة|تضخم|بنك|بنوك|مصرف|نقد|أسهم|سوق|أسواق|تداول|نفط|طاقة|تمويل|دين|ديون|سندات|صكوك|تجارة|نمو|مالي|عقار|insurance|econom|invest|liquidity|treasury|interest rate|inflation|bank|monetary|stock|market|oil|energy|financ|mortgage|bond|trade/i;
 function parseStructuredFeed(xml: string, source: Source, now: string): Article[] {
   const $ = load(xml, { xml: true });
   const sitemap = source.connector === "news-sitemap";
@@ -95,7 +95,7 @@ function parseStructuredFeed(xml: string, source: Source, now: string): Article[
       publishedAt, retrievedAt: now, updatedAt: now,
       dateOnly: !!publishedAt && publishedAt.length === 10,
       language: source.language ?? "ar",
-      category: /نجم/.test(title) ? "najm" : source.category ?? (/تأمين|insurance/i.test(title) ? "sector" : source.language === "en" ? "global" : "econ"),
+      category: source.category ?? (/تأمين|insurance/i.test(title) ? "sector" : source.language === "en" ? "global" : "econ"),
       entity: source.name, kind: source.type === "official" ? "announcement" : "report",
     });
   }
@@ -136,11 +136,7 @@ export function parseSource(
     const excerpt = plain(card.find("p").first().text());
     const summary =
       excerpt.length > 30 && excerpt !== title ? excerpt.slice(0, 1200) : null;
-    const category = /نجم/.test(title)
-      ? "najm"
-      : /تأمين|التأميني/.test(title)
-        ? "sector"
-        : "reg";
+    const category = /تأمين|التأميني/.test(title) ? "sector" : "reg";
     articles.push({
       id: createHash("sha256").update(url).digest("hex").slice(0, 24),
       title,
@@ -204,4 +200,13 @@ export function mergeArticles(old: Article[], current: Article[]) {
   ])
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
     .slice(0, 100);
+}
+
+// Map pre-rebrand cached classifications on read; publisher titles remain unchanged.
+export function normalizePublicArticle(article: Article): Article {
+  const normalize = <T extends Omit<Article, "related">>(item: T): T => ({
+    ...item,
+    category: String(item.category) === "najm" ? "sector" : item.category,
+  });
+  return { ...normalize(article), ...(article.related ? { related: article.related.map(normalize) } : {}) };
 }

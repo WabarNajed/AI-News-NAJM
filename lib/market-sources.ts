@@ -8,7 +8,7 @@ export const marketSources = {
   repo: "https://www.sama.gov.sa/ar-sa/_LAYOUTS/15/SAMA.Portal/PortalHandler.ashx?op=LoadItems&listUrl=/ar-sa/MonetaryPolicy/Lists/OfficialRepoRate&viewName=Home",
   saudire: "https://saudire.net/press-release/",
 } as const;
-const agent = "NajmMarketReader";
+const agent = "MarketIntelligenceReader";
 const text = (value: string) => value.replace(/\s+/g, " ").trim();
 export function numeric(value: string | undefined): number | null {
   if (!value?.trim()) return null;
@@ -42,7 +42,7 @@ export async function checkPublicPolicy(url: string) {
   const rules = await request(robotsUrl);
   if (/<html|<!doctype/i.test(rules)) throw new Error("تعذّر التحقق من سياسة المصدر");
   const policy = robotsParser(robotsUrl, rules);
-  if (policy.isAllowed(url, agent) === false) throw new Error("المصدر لا يسمح بالجلب الآلي");
+  if ((policy.isAllowed(url, agent) === false || policy.isAllowed(url, "NajmMarketReader") === false)) throw new Error("المصدر لا يسمح بالجلب الآلي");
   return policy;
 }
 export function parseIndex(html: string, id: "tasi" | "insurance", observedAt: string): MarketIndicator {
@@ -129,7 +129,7 @@ export async function fetchCompany(): Promise<CompanyData> {
   const data: CompanyData = { disclosures: [], results: [], errors: [] };
   const parsed = await Promise.all(links.map(async (url) => {
     try {
-      if (policy.isAllowed(url, agent) === false) throw new Error("سياسة المصدر تمنع الوصول");
+      if ((policy.isAllowed(url, agent) === false || policy.isAllowed(url, "NajmMarketReader") === false)) throw new Error("سياسة المصدر تمنع الوصول");
       return parseRelease(await request(url), url);
     } catch { data.errors.push(`تعذّر تحديث إعلان: ${url}`); return null; }
   }));

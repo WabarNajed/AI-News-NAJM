@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { insurers } from "../lib/insurers";
 import { parseInsurerOverview, parseInsurerReport, reportNumber, reportPeriod } from "../lib/insurer-sources";
-import { isNajmRelevant, buildBrief } from "../lib/brief";
+import { isMarketRelevant, buildBrief } from "../lib/brief";
 import { indicatorDate, indicatorNumber, westernDigits } from "../lib/format";
 import { mergeCompany } from "../lib/market-service";
 import type { Article } from "../lib/types";
@@ -50,9 +50,9 @@ test("partial failures retain successful per-company records", () => {
   assert.equal(mergeCompany(good, missing).results[0].current, 609.85);
   assert.equal(mergeCompany(good, { results: [], disclosures: [], errors: ["403"] }).results.length, 1);
 });
-test("briefing accepts only Najm-business material, independent of source category", () => {
-  for (const title of ["نجم تطلق خدمة معاينة الحوادث", "تعديل قواعد التأمين على المركبات", "هيئة التأمين تقر ضوابط تسوية المطالبات", "خطة وطنية لتعزيز السلامة المرورية", "ميدغلف تعلن نتائجها المالية", "ارتفاع أرباح التعاونية", "الإعادة السعودية توقع اتفاقية إعادة تأمين", "هيئة التأمين توافق على اندماج شركتين"]) assert.ok(isNajmRelevant(title), title);
-  for (const title of ["هيئة التأمين تشارك الأكاديمية المالية في إطلاق برامج لتطوير حديثي التخرج في القطاع المالي والتأميني", "الموافقة على طرح وحدات صندوق استثماري", "ترخيص مستشار استثمار جديد", "هيئة السوق المالية توافق على صندوق تأمين استثماري", "البنك المركزي يعدل أسعار الفائدة", "أسعار النفط تسجل ارتفاعاً", "نتائج شركة الوطنية للاستثمار", "نجم كرة القدم ينتقل إلى ناد جديد", "تعلن هيئة السوق المالية الموافقة على ممارسة أعمال المشورة"]) assert.equal(isNajmRelevant(title), false, title);
+test("briefing identifies relevant market, insurance and regulatory material", () => {
+  for (const title of ["شركة تأمين تطلق خدمة تسوية مطالبات الحوادث", "تعديل قواعد التأمين على المركبات", "هيئة التأمين تقر ضوابط تسوية المطالبات", "خطة وطنية لتعزيز السلامة المرورية", "ميدغلف تعلن نتائجها المالية", "ارتفاع أرباح التعاونية", "الإعادة السعودية توقع اتفاقية إعادة تأمين", "هيئة التأمين توافق على اندماج شركتين", "البنك المركزي يعدل أسعار الفائدة", "أسعار النفط تسجل ارتفاعاً", "نتائج شركة الوطنية للاستثمار"]) assert.ok(isMarketRelevant(title), title);
+  for (const title of ["هيئة التأمين تشارك الأكاديمية المالية في إطلاق برامج لتطوير حديثي التخرج في القطاع المالي والتأميني", "الموافقة على طرح وحدات صندوق استثماري", "ترخيص مستشار استثمار جديد", "هيئة السوق المالية توافق على صندوق تأمين استثماري", "نجم كرة القدم ينتقل إلى ناد جديد", "تعلن هيئة السوق المالية الموافقة على ممارسة أعمال المشورة"]) assert.equal(isMarketRelevant(title), false, title);
 });
 test("no relevant stories yields honest Arabic empty state and does not mutate main news", () => {
   const a: Article = { id: "fund", title: "الموافقة على طرح صندوق استثماري", summary: null, content: null, sourceId: "ia", source: "هيئة التأمين", url: "https://example.com/news", publishedAt: "2026-10-05", retrievedAt: "2026-10-06", updatedAt: "2026-10-06", category: "sector", entity: "قطاع التأمين", kind: "announcement", dateOnly: true };
@@ -60,7 +60,7 @@ test("no relevant stories yields honest Arabic empty state and does not mutate m
   const brief = buildBrief(articles, Date.parse("2026-10-06"));
   assert.equal(brief.status, "insufficient");
   assert.equal(brief.items.length, 0);
-  assert.match(brief.message!, /نجم/);
+  assert.match(brief.message!, /مستجدات/);
   assert.equal(articles[0], a);
 });
 test("alternate titles of the same regulator announcement deduplicate", () => {

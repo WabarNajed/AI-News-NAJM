@@ -1756,3 +1756,31 @@ details.methodology summary {
     scroll-behavior: auto !important;
   }
 }
+
+/* Independent market identity: no company mark, existing layout retained. */
+.market-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.developer-credit { display: block; font-size: 12px; margin-top: 6px; }
+.brief-insight {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--accent);
+  font-size: 13px !important;
+}
+.brief-overview {
+  padding: 9px 24px; font-size: 13px;
+  color: color-mix(in srgb, var(--surface) 78%, var(--foreground));
+  border-bottom: 1px solid color-mix(in srgb, var(--surface) 15%, transparent);
+}
+@media(max-width: 800px) {
+  .market-brand-mark { width: 48px; height: 48px; flex-basis: 48px; border-radius: 10px; }
+  .market-brand-mark svg { width: 27px; height: 27px; }
+}

@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { readCache, writeCache } from "@/lib/db";
 import { getDashboard } from "@/lib/news-service";
-import { buildBrief, isNajmRelevant } from "@/lib/brief";
+import { buildBrief, isMarketRelevant } from "@/lib/brief";
 import type { Brief } from "@/lib/types";
 export const dynamic = "force-dynamic";
-const key = "deterministic-brief:najm-v2";
+const key = "deterministic-brief:market-v3";
 const headers = { "Cache-Control": "no-store" };
 export async function GET() {
   let previous: { revision: string; brief: Brief } | undefined;
@@ -20,7 +20,7 @@ export async function GET() {
   } catch {
     const items = previous?.brief?.items.filter((item) => {
       const publishedAt = Date.parse(item.publishedAt ?? "");
-      return isNajmRelevant(item.fact) && Number.isFinite(publishedAt) && publishedAt <= Date.now() && Date.now() - publishedAt <= 30 * 86400000;
+      return isMarketRelevant(item.fact) && Number.isFinite(publishedAt) && publishedAt <= Date.now() && Date.now() - publishedAt <= 30 * 86400000;
     }) ?? [];
     if (items.length) return NextResponse.json({ ...previous!.brief, items, stale: true, message: "تعذّر التحديث؛ نعرض فقط الأخبار الحديثة ذات الصلة من آخر موجز ناجح." }, { headers });
     return NextResponse.json({ status: "unavailable", items: [], generatedAt: null }, { status: 503, headers });

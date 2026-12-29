@@ -68,7 +68,7 @@ test("non-financial announcements remain chronological disclosures, not financia
 const article = (id: string, title: string, date = "2026-10-05"): Article => ({ id, title, url: `https://publisher.test/${id}`, source: "مصدر رسمي", sourceId: "official", summary: null, content: null, publishedAt: date, retrievedAt: now, updatedAt: now, category: "sector", entity: "التأمين", kind: "announcement", language: "ar", dateOnly: true });
 test("briefing uses 3–5 verbatim Arabic headlines, deduplicates and excludes old or future articles", () => {
   const a = article("one", "هيئة التأمين تصدر قراراً بشأن تراخيص شركات الوساطة");
-  const articles = [a, { ...a, id: "duplicate", url: "https://another.test/news" }, article("two", "نجم تطلق خدمة جديدة لتسوية مطالبات الحوادث"), article("three", "مبادرة وطنية لتحسين السلامة المرورية على الطرق"), article("four", "ارتفاع تعويضات التأمين على المركبات خلال شهر سبتمبر"), article("five", "نتائج استثمارات قطاع التأمين خلال النصف الأول"), article("six", "دراسة جديدة تتناول نشاط الخزينة"), article("old", "خبر قديم لا يدخل الموجز", "2025-01-01"), article("future", "خبر مستقبلي لا يدخل الموجز", "2027-01-01")];
+  const articles = [a, { ...a, id: "duplicate", url: "https://another.test/news" }, article("two", "شركة تأمين تطلق خدمة جديدة لتسوية مطالبات الحوادث"), article("three", "مبادرة وطنية لتحسين السلامة المرورية على الطرق"), article("four", "ارتفاع تعويضات التأمين على المركبات خلال شهر سبتمبر"), article("five", "نتائج استثمارات قطاع التأمين خلال النصف الأول"), article("six", "البنك المركزي يعدل أسعار الفائدة"), article("old", "خبر قديم لا يدخل الموجز", "2025-01-01"), article("future", "خبر مستقبلي لا يدخل الموجز", "2027-01-01")];
   const brief = buildBrief(articles, Date.parse(now));
   assert.equal(brief.items.length, 5);
   assert.equal(new Set(brief.items.map((i) => i.fact)).size, 5);
@@ -76,4 +76,6 @@ test("briefing uses 3–5 verbatim Arabic headlines, deduplicates and excludes o
   assert.ok(brief.items.every((i) => i.fact === i.evidence && !("analysis" in i)));
   assert.ok(!brief.items.some((i) => ["old", "future"].includes(i.articleId)));
   assert.deepEqual(buildBrief(articles, Date.parse(now)), brief);
+  assert.ok(brief.items.every(i => i.topic && i.watch && i.kind));
+  assert.ok(new Set(brief.items.map(i => i.topic)).size >= 3);
 });

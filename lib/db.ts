@@ -4,7 +4,7 @@ import { pgTable, text, jsonb, timestamp } from "drizzle-orm/pg-core";
 import { and, eq, or, isNull, lt } from "drizzle-orm";
 import type { FinancialResult } from "./types";
 
-// These records contain only public publisher data, never user or internal Najm data.
+// These records contain only public publisher data, never user or internal company data.
 export const cache = pgTable("market_cache", {
   key: text("key").primaryKey(),
   payload: jsonb("payload").$type<unknown>().notNull(),

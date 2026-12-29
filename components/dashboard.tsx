@@ -135,16 +135,13 @@ export function Dashboard() {
       <header className="site-header">
         <div className="header-inner">
           <div className="brand">
-            <img
-              src="/images/najm-logo.png"
-              alt="نجم لخدمات التأمين"
-              width="229"
-              height="202"
-            />
+            <div className="market-brand-mark" aria-hidden="true">
+              <ChartNoAxesCombined size={34} strokeWidth={1.8} />
+            </div>
             <div className="brand-divider" />
             <div>
               <h1>مركز ذكاء السوق</h1>
-              <p>الخزينة والاستثمار | نجم لخدمات التأمين</p>
+              <p>الاقتصاد والاستثمار والتأمين | منصة مستقلة</p>
             </div>
           </div>
           <div className="header-actions">
@@ -296,14 +293,14 @@ export function Dashboard() {
             <Briefing ready={!!data?.lastSuccess} expanded />
             <div className="methodology">
               <p>
-                نختار حتى خمسة عناوين عربية حديثة، بحسب الصلة بالتأمين والتنظيم والخزينة، بعد إزالة التكرار. تُنقل العناوين حرفيًا مع روابطها وتواريخها، دون نموذج ذكاء اصطناعي أو استنتاجات مولّدة.
+                نختار حتى خمسة مستجدات عربية مرتبطة بالسياسة النقدية والأسواق والتنظيم والتأمين، بحسب الحداثة ونوع المصدر وأهمية الموضوع. عنوان الخبر من مصدره؛ مجال المتابعة تصنيف تحريري آلي، لا توقع للعائد أو أثر مؤكد.
               </p>
             </div>
           </div>
         )}
         <footer className="site-footer">
-          <span>نجم لخدمات التأمين · مركز ذكاء السوق</span>
-          <span>للمتابعة والاطلاع، وليس توصية استثمارية</span>
+          <span>مركز ذكاء السوق · منصة مستقلة <small className="developer-credit">تطوير إبراهيم اللهيدي</small></span>
+          <span>لا تمثّل أي جهة رسمية · للمتابعة والاطلاع، وليست توصية استثمارية</span>
         </footer>
       </main>
       <div className="presentation-bar">

@@ -1,6 +1,5 @@
-export type Category = "najm" | "sector" | "reg" | "econ" | "global";
+export type Category = "sector" | "reg" | "econ" | "global";
 export const categories: Record<Category, string> = {
-  najm: "نجم",
   sector: "التأمين",
   reg: "تنظيمي",
   econ: "اقتصاد واستثمار",
@@ -125,5 +124,8 @@ export type Brief = {
     evidence: string;
     url: string;
     source: string;
+    topic: string;
+    watch: string;
+    kind: Article["kind"];
   }[];
 };

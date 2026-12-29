@@ -8,9 +8,9 @@ const arabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 export const metadata: Metadata = {
-  title: "مركز ذكاء السوق | نجم",
+  title: "مركز ذكاء السوق | Market Intelligence",
   description:
-    "مركز متابعة الأخبار التنظيمية وقطاع التأمين السعودي للخزينة والاستثمار، بمصادر معلنة وملخص تنفيذي مسند.",
+    "منصة مستقلة لمتابعة الاقتصاد والاستثمار والتأمين والأسواق، بمصادر معلنة وموجز تنفيذي مسند.",
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = {
